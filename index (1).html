@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Converter</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+
+<div class="phone">
+
+    <div class="status-bar">
+        <span id="time">9:41</span>
+        <div class="right">
+            <span class="signal">📶</span>
+            <span class="wifi">📡</span>
+            <span class="battery">🔋 95%</span>
+        </div>
+    </div>
+
+    <div class="header"> CONVERTER </div>
+
+    <div class="chatbox" id="chatbox">
+        <div class="system message">Enter Message to start...</div>
+    </div>
+
+    <div class="controls">
+        <select id="fromType">
+            <option>DEMO 1 FROM</option>
+        </select>
+
+        <select id="toType">
+            <option>DEMO 2 TO</option></option>
+        </select>
+
+        <input type="text" id="numberInput" placeholder="Type number here...">
+        <button id="sendBtn">Convert</button>
+    </div>
+
+    <div class="navbar">
+        <button id="aboutBtn">About Us</button>
+        <button id="contactBtn">Contact</button>
+        <button id="newBtn">New Chat</button>
+    </div>
+
+</div>
+
+<script>
+function addMessage(text, sender) {
+    const chatbox = document.getElementById("chatbox");
+    const msg = document.createElement("div");
+    msg.className = sender + " message";
+    msg.textContent = text;
+    chatbox.appendChild(msg);
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function addTyping() {
+    const bubble = document.createElement("div");
+    bubble.className = "typing message";
+    bubble.innerHTML = "<span></span><span></span><span></span>";
+    bubble.id = "typing";
+    document.getElementById("chatbox").appendChild(bubble);
+    document.getElementById("chatbox").scrollTop = chatbox.scrollHeight;
+}
+
+function removeTyping() {
+    const bubble = document.getElementById("typing");
+    if (bubble) bubble.remove();
+}
+
+document.getElementById("sendBtn").onclick = function () {
+    const num = document.getElementById("numberInput").value.trim();
+    const from = document.getElementById("fromType").value;
+    const to = document.getElementById("toType").value;
+
+    if (num === "") return;
+
+    addMessage(num, "me");
+
+
+    addTyping();
+    setTimeout(() => {
+        removeTyping();
+        addMessage("Conversion function will be added later.", "system");
+    }, 1110);
+};
+
+document.getElementById("newBtn").onclick = () => {
+    document.getElementById("chatbox").innerHTML = "";
+    addMessage("New Chat Started!", "system");
+};
+
+document.getElementById("aboutBtn").onclick = () =>
+    alert("ABOUT US: This Number System Converter is created for educational purposes.");
+
+document.getElementById("contactBtn").onclick = () =>
+    alert("CONTACT: ");
+
+addTyping();
+setTimeout(() => {
+    removeTyping();
+    addMessage("Hello! Welcome to Number System Converter. Made by Villamor & Coming", "system");
+}, 1110);
+
+window.alert("WELCOM TO VILLAMOR & COMING Note: This is ony demo for Style ");
+</script>
+
+
+
+</body>
+</html>
